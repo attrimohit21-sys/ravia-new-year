@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b0b11">
+  <meta name="description" content="A little New Year surprise for Ravia.">
+  <title>A Little World Called Ravia</title>
+  <style>
+    :root {
+      --bg: #0b0b11;
+      --panel: rgba(24, 22, 31, .78);
+      --ink: #f4eee9;
+      --muted: #b9adb2;
+      --rose: #d6a6ad;
+      --line: rgba(231, 202, 205, .22);
+      --gold: #d9c4a0;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0; color: var(--ink); background:
+        radial-gradient(ellipse at 50% 0%, rgba(94, 66, 91, .24), transparent 48%),
+        radial-gradient(ellipse at 90% 55%, rgba(71, 58, 83, .15), transparent 35%),
+        var(--bg);
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.65; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      opacity: .48; background-image:
+        radial-gradient(1px 1px at 8% 18%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 24% 73%, #e7cdd2 98%, transparent),
+        radial-gradient(1.5px 1.5px at 61% 26%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 82% 64%, #fff 98%, transparent),
+        radial-gradient(1px 1px at 93% 12%, #e7cdd2 98%, transparent),
+        radial-gradient(1px 1px at 45% 91%, #fff 98%, transparent);
+      background-size: 310px 280px;
+    }
+    a { color: inherit; }
+    .topline { position: absolute; top: 22px; left: 0; width: 100%; text-align: center; color: #c7aeb4; font: 10px/1.5 Arial, sans-serif; letter-spacing: .28em; text-transform: uppercase; }
+    .hero { min-height: 100svh; display: grid; place-items: center; padding: 90px 22px 70px; text-align: center; position: relative; }
+    .hero-inner { max-width: 760px; }
+    .eyebrow { color: var(--rose); text-transform: uppercase; letter-spacing: .25em; font: 10px Arial, sans-serif; }
+    h1 { font-size: clamp(3.1rem, 12vw, 7rem); line-height: .98; font-weight: 400; letter-spacing: -.055em; margin: 22px 0; }
+    .hero p { max-width: 470px; margin: 0 auto 30px; color: var(--muted); font-size: 1.05rem; }
+    .ornament { color: var(--gold); font-size: 20px; letter-spacing: .5em; margin: 24px 0; }
+    .button {
+      display: inline-flex; justify-content: center; align-items: center; gap: 10px;
+      border: 1px solid rgba(226, 190, 195, .55); border-radius: 999px;
+      background: rgba(214, 166, 173, .08); color: var(--ink);
+      padding: 13px 23px; text-decoration: none; font: 12px Arial, sans-serif;
+      letter-spacing: .08em; cursor: pointer; transition: .25s ease;
+    }
+    .button:hover { background: rgba(214,166,173,.18); transform: translateY(-2px); }
+    .scroll-note { position: absolute; bottom: 25px; left: 0; width: 100%; color: #807780; font: 9px Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; }
+    section.content { padding: 105px 22px; max-width: 1040px; margin: auto; }
+    .section-head { text-align: center; margin-bottom: 42px; }
+    .section-head h2 { font-size: clamp(2.2rem, 7vw, 4rem); font-weight: 400; line-height: 1.08; margin: 12px 0; letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); margin: 0 auto; max-width: 480px; font-size: .96rem; }
+    .letter-card {
+      max-width: 680px; margin: auto; padding: clamp(25px, 6vw, 55px);
+      background: linear-gradient(145deg, rgba(38,31,42,.9), rgba(18,17,25,.88));
+      border: 1px solid var(--line); border-radius: 5px; box-shadow: 0 24px 90px rgba(0,0,0,.25);
+      text-align: center;
+    }
+    .letter-card .seal { color: var(--rose); font-size: 25px; margin-bottom: 12px; }
+    .letter-card h3 { font-size: 1.8rem; font-weight: 400; margin: 5px 0 18px; }
+    .letter-card p { color: #d2c7c7; white-space: pre-line; }
+    .hidden-letter { display: none; animation: appear .8s ease both; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    .gallery { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
+    .photo {
+      min-height: 230px; position: relative; overflow: hidden; border: 1px solid var(--line);
+      background: linear-gradient(145deg, #27232e, #17151d); border-radius: 3px;
+    }
+    .photo:first-child { grid-row: span 2; min-height: 475px; }
+    .photo img { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; display: block; transition: transform .7s ease; }
+    .photo:hover img { transform: scale(1.035); }
+    .photo .placeholder { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 20px; color: #c3b4bd; font: 10px Arial, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+    .photo .placeholder span { display: block; font: 26px Georgia,serif; margin-bottom: 8px; color: #e5cbd0; }
+    .photo.has-image .placeholder { display: none; }
+    .caption { text-align: center; color: #968b94; font-size: .84rem; margin-top: 18px; }
+    .playlist { max-width: 700px; margin: auto; display: grid; gap: 12px; }
+    .track {
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 17px 19px; border: 1px solid var(--line); background: rgba(27,24,33,.7);
+      text-decoration: none; transition: .2s ease;
+    }
+    .track:hover { border-color: rgba(214,166,173,.65); transform: translateX(3px); }
+    .track strong { display: block; font-weight: 400; font-size: 1.05rem; }
+    .track small { color: var(--muted); font: 10px Arial,sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .track .arrow { color: var(--rose); font-size: 20px; }
+    .final { text-align: center; padding-top: 125px !important; padding-bottom: 125px !important; }
+    .final h2 { font-size: clamp(2.6rem, 9vw, 5.2rem); font-weight: 400; line-height: 1; margin: 18px 0; }
+    .final p { color: var(--muted); max-width: 470px; margin: 0 auto; }
+    footer { text-align: center; padding: 22px; color: #786f79; font: 9px Arial,sans-serif; letter-spacing: .18em; text-transform: uppercase; border-top: 1px solid rgba(255,255,255,.06); }
+    .modal { display: none; position: fixed; inset: 0; z-index: 5; background: rgba(5,5,9,.88); padding: 20px; place-items: center; backdrop-filter: blur(9px); }
+    .modal.open { display: grid; }
+    .modal-box { max-width: 500px; width: 100%; padding: 35px 25px; text-align: center; border: 1px solid var(--line); background: #17141d; }
+    .modal-box h3 { font-size: 2rem; font-weight: 400; margin: 10px 0; }
+    .modal-box p { color: var(--muted); }
+    .close { margin-top: 18px; }
+    @media (max-width: 600px) {
+      section.content { padding: 78px 18px; }
+      .gallery { gap: 9px; }
+      .photo { min-height: 160px; }
+      .photo:first-child { min-height: 329px; }
+      .track { padding: 14px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="topline">A small New Year surprise · 2027</div>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="eyebrow">made for one person</div>
+      <h1>A little world<br><em>called Ravia.</em></h1>
+      <div class="ornament">✦ ✧ ✦</div>
+      <p>Out of all the pages on the internet, here's one that belongs to you.</p>
+      <button class="button" id="openSecret">Open your secret message <span>↗</span></button>
+    </div>
+    <div class="scroll-note">scroll slowly · there's more below</div>
+  </header>
+
+  <div class="modal" id="secretModal" role="dialog" aria-modal="true" aria-labelledby="secretTitle">
+    <div class="modal-box">
+      <div class="eyebrow">just for you</div>
+      <div class="ornament">♡</div>
+      <h3 id="secretTitle">Hey, Ravia.</h3>
+      <p>Before the year begins, I wanted you to have a little reminder that you're appreciated more than you probably realise. I hope this year is gentle with you, full of good surprises, and gives you plenty of reasons to smile.</p>
+      <p>Happy New Year. Here's to more memories, more laughter, and all the lovely things still waiting for you.</p>
+      <p>— Mohit</p>
+      <button class="button close" id="closeSecret">Keep exploring</button>
+    </div>
+  </div>
+
+  <main>
+    <section class="content">
+      <div class="section-head">
+        <div class="eyebrow">01 · little moments</div>
+        <h2>A gallery of you.</h2>
+        <p>A few pictures, a thousand little details. Some things are simply worth keeping.</p>
+      </div>
+      <div class="gallery">
+        <!-- Add your photos to the same folder as index.html and use these exact filenames. -->
+        <div class="photo"><img src="ravia-1.jpg" alt="Ravia, memory one" onerror="this.remove()"><div class="placeholder"><span>✧</span>Add ravia-1.jpg</div></div>
+        <div class="photo"><img src="ravia-2.jpg" alt="Ravia, memory two" onerror="this.remove()"><div class="placeholder"><span>✧</span>Add ravia-2.jpg</div></div>
+        <div class="photo"><img src="ravia-3.jpg" alt="Ravia, memory three" onerror="this.remove()"><div class="placeholder"><span>✧</span>Add ravia-3.jpg</div></div>
+        <div class="photo"><img src="ravia-4.jpg" alt="Ravia, memory four" onerror="this.remove()"><div class="placeholder"><span>✧</span>Add ravia-4.jpg</div></div>
+        <div class="photo"><img src="ravia-5.jpg" alt="Ravia, memory five" onerror="this.remove()"><div class="placeholder"><span>✧</span>Add ravia-5.jpg</div></div>
+      </div>
+      <p class="caption">A little collection of moments I wanted to keep.</p>
+    </section>
+
+    <section class="content">
+      <div class="section-head">
+        <div class="eyebrow">02 · press play</div>
+        <h2>The soundtrack.</h2>
+        <p>Every little world needs a soundtrack. Add songs that remind you of her.</p>
+      </div>
+      <div class="playlist">
+        <!-- Replace each # with a Spotify, YouTube, or Apple Music song/playlist link. -->
+        <a class="track" href="#" target="_blank" rel="noopener"><span><strong>Song one</strong><small>A song that feels like her</small></span><span class="arrow">↗</span></a>
+        <a class="track" href="#" target="_blank" rel="noopener"><span><strong>Song two</strong><small>One for the late-night talks</small></span><span class="arrow">↗</span></a>
+        <a class="track" href="#" target="_blank" rel="noopener"><span><strong>Song three</strong><small>For the memories still to come</small></span><span class="arrow">↗</span></a>
+      </div>
+      <p class="caption">Tap a song to open it in your music app.</p>
+    </section>
+
+    <section class="content final">
+      <div class="eyebrow">03 · a new chapter</div>
+      <div class="ornament">✦</div>
+      <h2>See you in<br><em>2027, Ravia.</em></h2>
+      <p>I hope the next 365 days bring you beautiful places, kind people, big wins, and tiny everyday moments that make life feel special.</p>
+      <div class="ornament">♡</div>
+      <p>With love,<br><strong style="color:#ead8d7;font-weight:400">Mohit</strong></p>
+    </section>
+  </main>
+  <footer>made with care · just for Ravia</footer>
+
+  <script>
+    const modal = document.getElementById('secretModal');
+    document.getElementById('openSecret').addEventListener('click', () => modal.classList.add('open'));
+    document.getElementById('closeSecret').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.classList.remove('open');
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') modal.classList.remove('open');
+    });
+    document.querySelectorAll('.photo img').forEach((img) => {
+      img.addEventListener('load', () => img.parentElement.classList.add('has-image'));
+    });
+    document.querySelectorAll('.track').forEach((track) => {
+      track.addEventListener('click', (event) => {
+        if (track.getAttribute('href') === '#') {
+          event.preventDefault();
+          alert('Add your song link in index.html first.');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
